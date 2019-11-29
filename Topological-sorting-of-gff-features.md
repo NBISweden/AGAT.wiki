@@ -52,3 +52,5 @@ A01	Cufflinks	exon	2615	2721	.	-	.	ID=exon-8;Parent=XLOC_001154.42
 A01	Cufflinks	exon	3637	3726	.	-	.	ID=exon-9;Parent=XLOC_001154.42
 A01	Cufflinks	exon	5329	6386	.	-	.	ID=exon-10;Parent=XLOC_001154.42
 ```
+
+Here the difference is that we create the missing gene features, we add ID (to exons) and Parent (to mRNAs) attributes, and the two mRNA features are not gather in the top but described in their whole (with their related sub-features) one after the other.
