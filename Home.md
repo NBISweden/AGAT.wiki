@@ -20,7 +20,7 @@ Once again AGAT is the only one recreating fully the missing information:
 
 * The **third** idea was to have a **correct topological sorting output**. To my knowledge AGAT is the only one dealing properly with this task. More information about it [here](https://github.com/NBISweden/AGAT/wiki/Topological-sorting).
 
-* Based on the abilities described previously I have developed a toolkit to perform different tasks. Some are originals, some are similar than what other tool could offer, but within AGAT they will always have the strength of the 3 first points.
+* **Finally**, based on the abilities described previously I have developed a **toolkit to perform different tasks**. Some are originals, some are similar than what other tool could offer, but within AGAT they will always have the strength of the 3 first points.
 
 
 **A final word**  
