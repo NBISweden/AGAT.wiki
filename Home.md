@@ -7,7 +7,7 @@ The problem is that often those files do not follow the official specifications 
 
 * The main idea was first to be able to parse all possible cases that can be met (I listed more than 30 cases). To my knowledge AGAT is the only one able to handle all of them.
 
-* The second idea is to be able to create a full standardised GFF3 file that could actually fit in any tool.
+* The second idea was to be able to create a full standardised GFF3 file that could actually fit in any tool.
 Once again AGAT is the only one recreating fully the missing information:
    * missing features (gene, mRNA, tRNA, exon, UTRs, etc...)
    * missing attributes (ID, Parent). 
@@ -56,6 +56,10 @@ SM_V7_1	AUGUSTUS	three_prime_UTR	103403	103440	.	-	.	ID=three_prime_utr-2;Parent
 ```
 
 
+* Based on the abilities described previously I have developed tools to perform different tasks. Some are originals, some are similar than what other tool could offer, but within AGAT they will always have the strength of the 3 first points.
 
 
+**A final word**  
+AGAT is not perfect (not object oriented, written in Perl :), code not always well documented, lot of approximative English) but can solve lot of complicated cases and save headaches.  
+Enjoy!!
 
