@@ -1,4 +1,4 @@
-As experienced and described is this [post](https://zhiganglu.com/post/sort-gff-topologically/) from Z. Lu, no tools is able to sort the output in a correct Topological sorting (even [GFF3sort](https://github.com/billzt/gff3sort)).  
+As experienced and described is this [post](https://zhiganglu.com/post/sort-gff-topologically/) from Z. Lu, no tool is able to sort the output in a correct Topological sorting (even [GFF3sort](https://github.com/billzt/gff3sort)).  
 Here the result with AGAT of the test data from Z. lu:  
 
 ```
