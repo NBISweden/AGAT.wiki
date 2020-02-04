@@ -1,3 +1,4 @@
+AGAT v0.1.1:
 fixing agat_sq_mask.pl script
 Update README.md
 update tests
