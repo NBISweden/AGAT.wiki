@@ -2,6 +2,14 @@
 ## Suite of tools to handle gene annotations in any GTF/GFF format.
 ---------------------------------------------
 
+
+# Table of Contents
+
+* [Foreword](#foreword)
+* [List of AGAT tools (v0.2.1)](list-of-agat-tools-v0.2.1)
+* [Topological sorting of gff features](https://github.com/NBISweden/AGAT/wiki/Topological-sorting-of-gff-features)
+
+## Foreword
 Providing support in genome annotation within [NBIS](https://nbis.se) the GTF/GFF format is the main format I handle. I receive from customers file in GTF/GFF format coming from a broad range of sources. Even sometimes files from mixed sources (concatenated in the same file), or manually edited.  
 The problem is that often those files do not follow the official specifications or even if they do, they are not even be sure to be compatible we the inputs expected by the tools.  
 
@@ -27,7 +35,7 @@ Once again AGAT is the only one recreating fully the missing information:
 AGAT is not perfect (not object oriented, written in Perl :), code not always well documented, lot of approximative English) but can solve lot of complicated cases and save headaches.  
 Enjoy!!
 
-# List of AGAT tools (v0.2.1)
+## List of AGAT tools (v0.2.1)
 [agat_convert_bed2gff.pl](https://github.com/NBISweden/AGAT/wiki/agat_convert_bed2gff)  
 [agat_convert_embl2gff.pl](https://github.com/NBISweden/AGAT/wiki/agat_convert_embl2gff)  
 [agat_convert_genscan2gff.pl](https://github.com/NBISweden/AGAT/wiki/agat_convert_genscan2gff)  
