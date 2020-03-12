@@ -6,7 +6,7 @@
 # Table of Contents
 
 * [Foreword](#foreword)
-* [List of AGAT tools (v0.2.1)](#list-of-agat-tools-v0.2.1)
+* [List of AGAT tools (v0.2.1)](#list-of-agat-tools-v021)
 * [Topological sorting of gff features](https://github.com/NBISweden/AGAT/wiki/Topological-sorting-of-gff-features)
 
 ## Foreword
