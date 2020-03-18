@@ -6,7 +6,7 @@
 # Table of Contents
 
 * [Foreword](#foreword)
-* [List of AGAT tools (v0.2.1)](#list-of-agat-tools-v021)
+* [List of AGAT tools (v0.2.3)](#list-of-agat-tools-v023)
 * [Topological sorting of gff features](https://github.com/NBISweden/AGAT/wiki/Topological-sorting-of-gff-features)
 
 ## Foreword
@@ -35,7 +35,7 @@ Once again AGAT is the only one recreating fully the missing information:
 AGAT is not perfect (not object oriented, written in Perl :), code not always well documented, lot of approximative English) but can solve lot of complicated cases and save headaches.  
 Enjoy!!
 
-## List of AGAT tools (v0.2.1)
+## List of AGAT tools (v0.2.3)
 [agat_convert_bed2gff.pl](https://github.com/NBISweden/AGAT/wiki/agat_convert_bed2gff)  
 [agat_convert_embl2gff.pl](https://github.com/NBISweden/AGAT/wiki/agat_convert_embl2gff)  
 [agat_convert_genscan2gff.pl](https://github.com/NBISweden/AGAT/wiki/agat_convert_genscan2gff)  
