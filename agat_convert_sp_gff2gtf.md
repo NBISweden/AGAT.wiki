@@ -37,17 +37,17 @@ agat_convert_sp_gff2gtf -h
 
 version of the GTF output. Default 3 (for GTF3)
 
-    GTF3 (9 feature types accepted): gene, transcript, exon, CDS, Selenocysteine, start\_codon, stop\_codon, three\_prime\_utr and five\_prime\_utr
+GTF3 (9 feature types accepted): gene, transcript, exon, CDS, Selenocysteine, start\_codon, stop\_codon, three\_prime\_utr and five\_prime\_utr
 
-    GTF2.5 (8 feature types accepted): gene, transcript, exon, CDS, UTR, start\_codon, stop\_codon, Selenocysteine
+GTF2.5 (8 feature types accepted): gene, transcript, exon, CDS, UTR, start\_codon, stop\_codon, Selenocysteine
 
-    GTF2.2 (9 feature types accepted): CDS, start\_codon, stop\_codon, 5UTR, 3UTR, inter, inter\_CNS, intron\_CNS and exon
+GTF2.2 (9 feature types accepted): CDS, start\_codon, stop\_codon, 5UTR, 3UTR, inter, inter\_CNS, intron\_CNS and exon
 
-    GTF2.1 (6 feature types accepted): CDS, start\_codon, stop\_codon, exon, 5UTR, 3UTR
+GTF2.1 (6 feature types accepted): CDS, start\_codon, stop\_codon, exon, 5UTR, 3UTR
 
-    GTF2 (4 feature types accepted): CDS, start\_codon, stop\_codon, exon
+GTF2 (4 feature types accepted): CDS, start\_codon, stop\_codon, exon
 
-    GTF1 (5 feature types accepted): 	CDS, start\_codon, stop\_codon, exon, intron
+GTF1 (5 feature types accepted): 	CDS, start\_codon, stop\_codon, exon, intron
 
 - **--relax**
 
