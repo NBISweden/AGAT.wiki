@@ -16,13 +16,15 @@ Zhigang Lu has made a nice post about his experience trying to find a way to get
    * [Results](results)
      * [AGAT](#agat)
      * [GenomeTools](#genometools)
-     * [GFF3sort](#gff3sort) 
+     * [GFF3sort](#gff3sort)
+     * [gffread](#gffread) 
  * [Example 2](#example-2)
    * [The GFF file to sort](#the-gff-file-to-sort-2) 
    * [Results](results-2)
      * [AGAT](#agat-2)
      * [GenomeTools](#genometools-2)
-     * [GFF3sort](#gff3sort-2) 
+     * [GFF3sort](#gff3sort-2)
+     * [gffread](#gffread-2) 
 
 
 ### Tests summary
@@ -33,6 +35,8 @@ tool | option in command line | Type of sorting | Comment
 [GenomeTools](https://github.com/genometools/genometools) | -sortlines -tidy -retainids | by chromosomes and positions then random feature type | Lines with the same chromosomes and start positions would be placed randomly, so parent feature lines might sometimes be placed after their children lines. 
 [GenomeTools](https://github.com/genometools/genometools) | -retainids | by chromosomes, by gene position, by type (mRNA then children; then mRNA2 then children2), by position (children are sorted by positions) | 
 [GFF3sort](https://github.com/billzt/gff3sort) | --precise | by chromosomes and positions then attribute with Parent attribute first.  | move lines with "Parent=" attributes (case insensitive) behind lines without "Parent=" attributes. The goal of GFF3sort is not to obtain a topological sorting but rather getting something that could be indexed optimally by third part tools.
+[gffread](https://github.com/gpertea/gffread) | | By default, chromosomes are kept in the order they were found. With --sort-alpha parameter the chromosomes (reference sequences) are sorted alphabetically | /!\ Some feature types are lost e.g gene, three_prime_UTR, five_prime_UTR, etc...
+
 # Example 1
 
 This test is based on the file used by [Zhigang Lu](https://zhiganglu.com/post/sort-gff-topologically/)
@@ -229,6 +233,42 @@ SM_V7_1	AUGUSTUS	five_prime_UTR	151133	151162	.	-	.	Parent=Smp_315690.1
 SM_V7_1	AUGUSTUS	five_prime_UTR	151133	151162	.	-	.	Parent=Smp_315690.2
 ```
 
+### gffread
+
+gffread v0.11.4
+
+`gffread test.gff`
+
+```
+# gffread test.gff
+# gffread v0.11.4
+##gff-version 3
+SM_V7_1	AUGUSTUS	mRNA	103403	151162	.	-	.	ID=Smp_315690.1;geneID=Smp_315690
+SM_V7_1	AUGUSTUS	exon	103403	103770	.	-	.	Parent=Smp_315690.1
+SM_V7_1	AUGUSTUS	exon	142981	143205	.	-	.	Parent=Smp_315690.1
+SM_V7_1	AUGUSTUS	exon	145395	145678	.	-	.	Parent=Smp_315690.1
+SM_V7_1	AUGUSTUS	exon	151075	151162	.	-	.	Parent=Smp_315690.1
+SM_V7_1	AUGUSTUS	CDS	103441	103770	.	-	0	Parent=Smp_315690.1
+SM_V7_1	AUGUSTUS	CDS	142981	143205	.	-	0	Parent=Smp_315690.1
+SM_V7_1	AUGUSTUS	CDS	145395	145678	.	-	2	Parent=Smp_315690.1
+SM_V7_1	AUGUSTUS	CDS	151075	151132	.	-	0	Parent=Smp_315690.1
+SM_V7_1	AUGUSTUS	mRNA	103403	151162	.	-	.	ID=Smp_315690.2;geneID=Smp_315690
+SM_V7_1	AUGUSTUS	exon	103403	103770	.	-	.	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	exon	105920	106144	.	-	.	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	exon	106876	107159	.	-	.	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	exon	140582	140849	.	-	.	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	exon	142981	143205	.	-	.	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	exon	145395	145678	.	-	.	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	exon	151075	151162	.	-	.	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	CDS	103441	103770	.	-	0	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	CDS	105920	106144	.	-	0	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	CDS	106876	107159	.	-	2	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	CDS	140582	140849	.	-	0	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	CDS	142981	143205	.	-	0	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	CDS	145395	145678	.	-	2	Parent=Smp_315690.2
+SM_V7_1	AUGUSTUS	CDS	151075	151132	.	-	0	Parent=Smp_315690.2
+```
+
 # Example 2
 
 This test is based on the file used by [GFF3sort](https://github.com/billzt/gff3sort)
@@ -360,4 +400,28 @@ A01	Cufflinks	exon	3637	3726	.	-	.	Parent=XLOC_001154.42
 A01	Cufflinks	exon	5329	6386	.	-	.	Parent=XLOC_001154.42
 A01	Cufflinks	exon	5329	5408	.	-	.	Parent=XLOC_001154.41
 A01	Cufflinks	exon	5994	6154	.	-	.	Parent=XLOC_001154.41
+```
+
+### gffread
+
+gffread v0.11.4
+
+`gffread test2.gff`
+
+```
+# gffread test2.gff
+# gffread v0.11.4
+##gff-version 3
+A01	Cufflinks	mRNA	473	6154	.	-	.	ID=XLOC_001154.41
+A01	Cufflinks	exon	473	814	.	-	.	Parent=XLOC_001154.41
+A01	Cufflinks	exon	1626	2574	.	-	.	Parent=XLOC_001154.41
+A01	Cufflinks	exon	2695	2721	.	-	.	Parent=XLOC_001154.41
+A01	Cufflinks	exon	3637	3726	.	-	.	Parent=XLOC_001154.41
+A01	Cufflinks	exon	5329	5408	.	-	.	Parent=XLOC_001154.41
+A01	Cufflinks	exon	5994	6154	.	-	.	Parent=XLOC_001154.41
+A01	Cufflinks	mRNA	473	6386	.	-	.	ID=XLOC_001154.42
+A01	Cufflinks	exon	473	2024	.	-	.	Parent=XLOC_001154.42
+A01	Cufflinks	exon	2615	2721	.	-	.	Parent=XLOC_001154.42
+A01	Cufflinks	exon	3637	3726	.	-	.	Parent=XLOC_001154.42
+A01	Cufflinks	exon	5329	6386	.	-	.	Parent=XLOC_001154.42
 ```
