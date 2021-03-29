@@ -17,7 +17,7 @@ wiki_url="https://github.com/NBISweden/AGAT/wiki/"
 for i in ${AGAT_BIN};do
   name=$(basename $i);
   name_clean=$(basename $i .pl);
-  echo "[$name]($wiki_url$name_clean)" >> Home.md;
+  echo "[$name]($wiki_url$name_clean)  " >> Home.md;
 done
 
 # extract pod
