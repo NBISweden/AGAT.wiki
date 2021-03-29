@@ -4,10 +4,15 @@ agat\_sp\_fix\_longest\_ORF.pl
 
 # DESCRIPTION
 
-The script looks for other ORF in each gene model described in the gff file.
-Several ouput files will be written if you specify an output. One will contain the gene not modified (intact),
-one the gene models fixed, one contains the putative pseudogene detected (As they are just putatuve, they are also present among the intacts ), and a last a report of the results.
-Pseudogene particularity: If gene contains mRNA models goods and mRNA that look like a pseudogene, the pseudogene one will be removed.
+The script aims to fix the ORFs of gene models described in the gff file.
+By fixing it means replacing the original ORF (defined by the cds)
+when the longest predicted one within the mRNA is different. See the --model parameter
+for more details about the different cases. Currently the tool does not perform
+incomplete prediction (It always look for a start codon). It is consequently advised
+to not use the model5 except if you understand what you do.
+Several ouput files will be written if you specify an output.
+One will contain the gene not modified (intact), one with the gene models fixed (modified),
+one will both together (all).
 
 # SYNOPSIS
 
@@ -18,28 +23,40 @@ agat_sp_fix_longest_ORF.pl --help
 
 # OPTIONS
 
-- **-gff**
+- **--gff**
 
     Input GTF/GFF file.
 
-- **-fa** or **--fasta**
+- **-f**, **--fa** or **--fasta**
 
-    Genome fasta file.
-    The name of the fasta file containing the genome to work with.
+    Imput fasta file.
 
 - **--ct**, **--codon** or **--table**
 
-    Codon table to use. 0 By default.
+    Codon table to use. \[default 1\]
 
 - **-m** or **--model**
 
-    Kind of ORF fix Model you want. By default all are used. To define specific model writte: --model 1,4
-    Model1 = sequence original is part of new prediction; the predicted one is longest
-    Model2 = sequence original predicted are different; the predicted one is longest, they don't overlap each other.
-    Model3 = original protein and predicted one are different; the predicted one is longest, they overlap each other.
-    Model4 = The prediction is shorter... /!\\
-    Model5 = The prediction is shorter... /!\\
-    Model6 = The prediction is same size but not correct frame (+1 or +2 bp gives frame shift).
+    Kind of ORF Model you want to fix. By default all are used. To select specific models writte e.g --model 1,4
+
+    Model1 = The original ORF is part of the new ORF; the new ORF is longer
+
+    Model2 = The original ORF and the new one are different; the new one is longer, they do not overlap each other.
+
+    Model3 = The original ORF and the new one are different; the new one is longer, they overlap each other.
+
+    Model4 = The new ORF is shorter due to the presence of stop codon in the original ORF.
+
+    Model5 = The new ORF is shorter but the original ORF has not premature stop codon.
+             The shorter predicted ORF can be due to the fact that the original ORF does not start by a start codon,
+    				 while we force here the prediction to have a start codon.
+    				 A ORF wihtout start can be the fact of an incomplete or fragmented ORF:
+    				 annotation tool didn't predict the start because:
+    				 \* the start region is NNNN
+    				 \* the start region is XXXX
+    				 \* correct nucleotides but prediction tool did not annotate this part (e.g incomplete evidence in evidence-based prediction)
+
+    Model6 = The ORF is same size but not correct frame (+1 or +2 bp gives a frame shift).
 
 - **-s** or **--split**
 
@@ -53,7 +70,7 @@ agat_sp_fix_longest_ORF.pl --help
 
 - **-v**
 
-    verbose
+    verbose mode. Default off. -v 1 minimum verbosity, -v 3 maximum verbosity
 
 - **-h** or **--help**
 

@@ -20,7 +20,7 @@ agat_convert_bed2gff.pl -h
 
 - **--bed**
 
-    Input bed file that will be convert.
+    Input bed file that will be converted.
 
 - **--source**
 
@@ -29,15 +29,15 @@ agat_convert_bed2gff.pl -h
 
 - **--primary\_tag**
 
-    The primary\_tag corresponf to the data type and is stored in 3rd field of a gff file.
+    The primary\_tag corresponds to the data type and is stored in 3rd field of a gff file.
     Example: gene,mRNA,CDS,etc.  \[default: gene\]
 
 - **--inflate\_off**
 
     By default we inflate the block fields (blockCount, blockSizes, blockStarts) to create subfeatures
-    of the main feature (primary\_tag). Type of subfeature created based on the
-    inflate\_type parameter. If you don't want this inflating behaviour you can deactivate it
-    by using the option --inflate\_off.
+    of the main feature (primary\_tag). The type of subfeature created is based on the
+    inflate\_type parameter. If you do not want this inflating behaviour you can deactivate it
+    by using the --inflate\_off option.
 
 - **--inflate\_type**
 

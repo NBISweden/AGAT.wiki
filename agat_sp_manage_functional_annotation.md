@@ -4,10 +4,19 @@ agat\_sp\_manage\_functional\_annotation.pl
 
 # DESCRIPTION
 
-The script take a gff3 file as input and blast and/or interpro output in order to attach functional annotation to corresponding features within the gff file.
-\>The blast against Protein Database (outfmt 6) allows to fill the field/attribute NAME for gene and PRODUCT for mRNA.
-\>The Interpro result (.tsv) file allows to fill the DBXREF field/attribute with pfam, tigr, interpro, GO, KEGG, etc... terms data.
-With the &lt;id> option the script will change all the ID field by an Uniq ID created from the given prefix, a letter to specify the kind of feature (G,T,C,E,U), and the feature number.
+The script take a gff3 file as input and blast and/or interpro output in order
+to attach functional annotation to corresponding features within the gff file.
+
+\>The blast against Protein Database (outfmt 6) allows to fill the field/attribute
+NAME for gene and PRODUCT for mRNA.
+
+\>The Interpro result (.tsv) file allows to fill the DBXREF field/attribute with
+pfam, tigr, interpro, GO, KEGG, etc... terms data.
+
+With the &lt;id> option the script will change all the ID field by an Uniq ID
+created from the given prefix, a letter to specify the kind of feature (G,T,C,E,U),
+and the feature number.
+
 The result is written to the specified output file, or to STDOUT.
 
 About the TSV format from interproscan:
@@ -15,6 +24,7 @@ About the TSV format from interproscan:
 
 The TSV format presents the match data in columns as follows:
 
+```
 1.Protein Accession (e.g. P51587)
 2.Sequence MD5 digest (e.g. 14086411a2cdf1c4cba63020e1622579)
 3.Sequence Length (e.g. 3418)
@@ -29,7 +39,8 @@ The TSV format presents the match data in columns as follows:
 12.(InterPro annotations - accession (e.g. IPR002093) - optional column; only displayed if -iprlookup option is switched on)
 13.(InterPro annotations - description (e.g. BRCA2 repeat) - optional column; only displayed if -iprlookup option is switched on)
 14.(GO annotations (e.g. GO:0005515) - optional column; only displayed if --goterms option is switched on)
-15.(Pathways annotations (e.g. REACT\_71) - optional column; only displayed if --pathways option is switched on)
+15.(Pathways annotations (e.g. REACT_71) - optional column; only displayed if --pathways option is switched on)
+```
 
 P.S: The 9th column contains most of time e-value, but can contain also score (e.g Prosite). To understand the difference: https://myhits.isb-sib.ch/cgi-bin/help?doc=scores.html
 
@@ -51,8 +62,9 @@ About the outfmt 6 from blast:
 12.   bitscore  bit score
 ```
 
-Currently the best e-value win... That means another hit with a lower e-value ( but still over the defined threshold anyway) even if it has a better PE value
- will not be reported.
+Currently the best e-value win... That means another hit with a lower e-value
+(but still over the defined threshold anyway) even if it has a better PE value
+will not be reported.
 
 # SYNOPSIS
 
@@ -65,26 +77,24 @@ agat_sp_manage_functional_annotation.pl --help
 
 - **-f**, **--reffile**,**-ref** , **--gff** or **--gff3**
 
-    Input GTF/GFF file.
+    String - Input GTF/GFF file.
 
 - **-b** or **--blast**
 
-    Input blast ( outfmt 6 = tabular ) file that will be used to complement the features
+    String - Input blast ( outfmt 6 = tabular ) file that will be used to complement the features
     read from the first file (specified with --ref).
 
 - **-d** or **--db**
 
-    The fasta file that has been used as DB for the blast. Gene names and products/descriptions will be fished from this file.
+    String - The fasta file that has been used as DB for the blast. Gene names and products/descriptions will be fished from this file.
 
 - **--be** or **--blast\_evalue**
 
-    ```
-    Maximum e-value to keep the annotation from the blast file. By default 1e-6.
-    ```
+    Integer - Maximum e-value to keep the annotation from the blast file. By default 1e-6.
 
 - **--pe**
 
-    The PE (protein existence) in the uniprot header indicates the type of evidence that supports the existence of the protein.
+    Integer - The PE (protein existence) in the uniprot header indicates the type of evidence that supports the existence of the protein.
     You can decide until which protein existence level you want to consider to lift the finctional information. Default 5.
 
     1\. Experimental evidence at protein level
@@ -95,33 +105,33 @@ agat_sp_manage_functional_annotation.pl --help
 
 - **-i** or **--interpro**
 
-    Input interpro file (.tsv) that will be used to complement the features read from
+    String - Input interpro file (.tsv) that will be used to complement the features read from
     the first file (specified with **--ref**).
 
 - **-id**
 
-    This option will changed the id name. It will create from id prefix (usually 6 letters) given as input, uniq IDs like prefixE00000000001. Where E mean exon. Instead E we can have C for CDS, G for gene, T for mRNA, U for Utr.
+    String - This option will changed the id name. It will create from id prefix (usually 6 letters) given as input, uniq IDs like prefixE00000000001. Where E mean exon. Instead E we can have C for CDS, G for gene, T for mRNA, U for Utr.
     In the case of discontinuous features (i.e. a single feature that exists over multiple genomic locations) the same ID may appear on multiple lines. All lines that share an ID collectively represent a signle feature.
 
 - **-idau**
 
-    This option (id all uniq) is similar to -id option but Id of features that share an ID collectively will be change by different and uniq ID.
+    Boolean - This option (id all uniq) is similar to -id option but Id of features that share an ID collectively will be change by different and uniq ID.
 
 - **-nb**
 
-    Usefull only if -id is used.
+    Integer - Usefull only if -id is used.
     This option is used to define the number that will be used to begin the numbering. By default begin by 1.
 
 - **-o** or **--output**
 
-    Output GFF file.  If no output file is specified, the output will be
+    String - Output GFF file.  If no output file is specified, the output will be
     written to STDOUT.
 
 - **-v**
 
-    Verbose (bolean). For debug purpose.
+    Boolean - Verbose, for debug purpose.
 
 - **-h** or **--help**
 
-    Display this helpful text.
+    Boolean - Display this helpful text.
 

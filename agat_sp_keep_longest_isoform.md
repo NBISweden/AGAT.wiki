@@ -4,8 +4,10 @@ agat\_sp\_keep\_longest\_isoform.pl
 
 # DESCRIPTION
 
-The script aims to filter isoforms of each locus to keep only the one with the
-longest CDS.
+The script aims to filter isoforms when present. For a locus:
+\- when all isoforms have CDS we keep the one with the longest CDS.
+\- when some isoforms have CDS some others not, we keep the one with the longest CDS.
+\- when none of the isoforms have CDS, we keep the one with the longest concatenated exons. 
 
 # SYNOPSIS
 

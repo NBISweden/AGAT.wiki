@@ -18,20 +18,16 @@ gaas_converter_embl2gff.pl --embl infile.embl [ -o outfile ]
 
     Input EMBL file that will be read
 
-- **-primary\_tag**, **--pt**, **-t**
+- **--primary\_tag**, **--pt**, **-t**
 
     List of "primary tag". Useful to discard or keep specific features.
     Multiple tags must be coma-separated.
 
 - **-d**
 
-    Means that primary tags provided by the option "prinary\_tag" will be discarded.
+    Means that primary tags provided by the option "primary\_tag" will be discarded.
 
-- **-d**
-
-    Means that only primary tags provided by the option "prinary\_tag" will be kept.
-
-- **-o** , **--output** , **--out** , **--outfile** or **--gff**
+- **-o**, **--output**, **--out**, **--outfile** or **--gff**
 
     Output GFF file. If no output file is specified, the output will be
     written to STDOUT.

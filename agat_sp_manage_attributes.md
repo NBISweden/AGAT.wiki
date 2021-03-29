@@ -40,12 +40,19 @@ agat_sp_manage_attributes.pl --help
 
 - **--add**
 
-    Attribute specified will be added if doesn't exist. The value will be 'empty'.
+    Attribute with the tag specified will be added if doesn't exist. The value will be 'empty'.
 
 - **--cp**
 
-    When attributes specied are with this form: tagName/newTagName. By using this &lt;cp> parameter, the tag will not be modified but duplicated with the new
-    tagName.
+    When tags specied are with this form: tagName/newTagName.
+    By using this &lt;cp> parameter, the attribute with the tag tagName will be duplicated
+    with the new tag newTagName if no attribute with the tag newTagName already exits.
+
+- **--overwrite**
+
+    When using -add parameter, if an attribute with the specificed tag already exists, it will not be modified.
+    When using --cp parameter, if an attribute with the specificed newTagName already exists, it will not be modified.
+    So using the --overwrite parameter allows to overwrite the value of the existing attribute.
 
 - **-o** , **--output** , **--out** or **--outfile**
 

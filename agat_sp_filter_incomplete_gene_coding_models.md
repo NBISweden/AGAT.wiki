@@ -11,7 +11,7 @@ You can modify the behavior using the skip\_start\_check or skip\_stop\_check op
 # SYNOPSIS
 
 ```
-agat_sp_filter_incomplete_gene_coding_models.pl -gff infile.gff --fasta genome.fa [ -o outfile ]
+agat_sp_filter_incomplete_gene_coding_models.pl --gff infile.gff --fasta genome.fa [ -o outfile ]
 agat_sp_filter_incomplete_gene_coding_models.pl --help
 ```
 
@@ -29,7 +29,7 @@ agat_sp_filter_incomplete_gene_coding_models.pl --help
 - **--ct** or **--table** or **--codon**
 
     This option allows specifying the codon table to use.
-    It expects an integer (1 by default = standard)
+    It expects an integer \[default 1\]
 
 - **--ad** or **--add\_flag**
 

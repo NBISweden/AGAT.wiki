@@ -26,7 +26,7 @@ agat_sp_kraken_assess_lift_coverage --help
 
 # OPTIONS
 
-- **-gff**
+- **-gtf**
 
     Input gtf file produced by Kraken.
 

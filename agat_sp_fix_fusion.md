@@ -5,8 +5,8 @@ agat\_sp\_fix\_fusion.pl
 # DESCRIPTION
 
 The script looks for other ORF in UTRs (UTR3 and UTR5) of each gene model described in the gff file.
-Several ouput files will be written if you specify an output. One will contain the gene not modified (intact),
-one the gene models fixed.
+Several ouput files will be written if you specify an output.
+One will contain the gene not modified (intact), one the gene models fixed.
 
 # SYNOPSIS
 
@@ -23,12 +23,11 @@ agat_sp_fix_fusion.pl --help
 
 - **-fa** or **--fasta**
 
-    Genome fasta file.
-    The name of the fasta file containing the genome to work with.
+    Input fasta file.
 
 - **--ct**, **--codon** or **--table**
 
-    Codon table to use. 0 By default.
+    Codon table to use. \[default 1\]
 
 - **-t** or **--threshold**
 

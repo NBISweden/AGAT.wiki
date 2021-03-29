@@ -9,7 +9,7 @@ This script aims to fix the cds phases.
 # SYNOPSIS
 
 ```
-agat_sp_fix_cds_frame.pl -g infile.gff -f fasta [ -o outfile ]
+agat_sp_fix_cds_frame.pl --gff infile.gff -f fasta [ -o outfile ]
 agat_sp_fix_cds_frame.pl --help
 ```
 
@@ -21,11 +21,7 @@ agat_sp_fix_cds_frame.pl --help
 
 - **-fa** or **--fasta**
 
-    Genome fasta file.
-
-- **--ct**, **--codon** or **--table**
-
-    Codon table to use. 0 By default.
+    Input fasta file.
 
 - **-v** or **--verbose**
 

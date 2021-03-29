@@ -27,7 +27,7 @@ agat_sp_add_start_and_stop.pl.pl --help
 
 - **--ct**, **--codon** or **--table**
 
-    Codon table to use. 1 By default.
+    Codon table to use. \[default 1\]
 
 - **--out**, **--output** or **-o**
 

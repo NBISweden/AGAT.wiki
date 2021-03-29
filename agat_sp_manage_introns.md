@@ -29,6 +29,10 @@ agat_sp_manage_introns.pl --help
 
     Allows to modify the X values to calculate the percentage of the longest introns to remove. By default the value is 1 (We remove 1 percent of the longest).
 
+- **--plot**
+
+    Allows to create an histogram in pdf of intron sizes distribution.
+
 - **--out**, **--output** or **-o**
 
     Output gff3 file where the gene incriminated will be write.

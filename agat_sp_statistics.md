@@ -20,11 +20,11 @@ agat_sp_statistics.pl --help
 
 # OPTIONS
 
-- **--gff** or **-f**
+- **--gff** or **-i**
 
     Input GTF/GFF file.
 
-- **--gs** or **-g**
+- **--gs**, **-f** or **-g**
 
     This option inform about the genome size in oder to compute more statistics. You can give the size in Nucleotide or directly the fasta file.
 

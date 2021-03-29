@@ -15,7 +15,7 @@ i.e. when two feature types start with the same letter, the second one met will 
 # SYNOPSIS
 
 ```
-agat_sp_manage_IDs.pl -gff file.gff -p level2 -p cds -p exon [ -o outfile ]
+agat_sp_manage_IDs.pl --gff file.gff -p level2 -p cds -p exon [ -o outfile ]
 agat_sp_manage_IDs.pl --help
 ```
 
@@ -27,7 +27,7 @@ agat_sp_manage_IDs.pl --help
 
 - **--gap**
 
-    Integer. Increment the next gene (level1 feature) suffix with this value. Defauft 0.
+    Integer - Increment the next gene (level1 feature) suffix with this value. Defauft 0.
 
 - **--ensembl**
 
@@ -36,7 +36,7 @@ agat_sp_manage_IDs.pl --help
 
 - **--prefix**
 
-    String. Add a specific prefix to the ID. By defaut if will be the feature type (3rd column).
+    String - Add a specific prefix to the ID. By defaut if will be the feature type (3rd column).
 
 - **--type\_dependent**
 
@@ -52,9 +52,15 @@ agat_sp_manage_IDs.pl --help
     NbV1Ch01        AUGUSTUS        exon    97932   98571   .       -       .       ID=exon1
     NbV1Ch01        AUGUSTUS        exon    98679   98844   .       -       .       ID=exon2
 
+- **--collective**
+
+    Boolean - In the case of discontinuous features (i.e. a single feature that
+    exists over multiple genomic locations like CDS, UTR) we set a uniq ID by default.
+    If you wish to set the a collective ID for those feature, please activate this option.
+
 - **--tair**
 
-    Boolean. Tair like Output:
+    Boolean - Tair like Output:
 
     NbV1Ch01    TAIR10  gene    5928    8737    .       -       .       ID=AT1G01020
     NbV1Ch01    TAIR10  mRNA    5928    8737    .       -       .       ID=AT1G01020.1
@@ -62,7 +68,7 @@ agat_sp_manage_IDs.pl --help
 
 - **--nb**
 
-    Integer. Start numbering to this value. Default 1.
+    Integer - Start numbering to this value. Default 1.
 
 - **-p**,  **-t** or  **-l**
 
@@ -75,10 +81,10 @@ agat_sp_manage_IDs.pl --help
 
 - **-o** , **--output** , **--out** or **--outfile**
 
-    Output GFF file. If no output file is specified, the output will be
+    String - Output GFF file. If no output file is specified, the output will be
     written to STDOUT.
 
 - **-h** or **--help**
 
-    Display this helpful text.
+    Boolean - Display this helpful text.
 

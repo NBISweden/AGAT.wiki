@@ -38,7 +38,7 @@ agat_sp_manage_UTRs.pl --help
 
     The threshold of the option &lt;n> will be applied on genes where the number of UTR exon (3' and 5' additioned) is over it.
 
-- **--p**, **--plot** or **-o**
+- **--p** or **--plot**
 
     Allows to create an histogram in pdf of UTR sizes distribution.
 

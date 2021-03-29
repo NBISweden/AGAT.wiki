@@ -4,12 +4,12 @@ agat\_convert\_sp\_gxf2gxf.pl
 
 # DESCRIPTION
 
-This script convert GTF/GFF of any flavor to bioperl GTF/GFF flavors.
-By default the script fixes and/or standardizes a GTF/GFF file into full sorted GFF3 format.
+This script fixes and/or standardizes any GTF/GFF file into full sorted GFF3 file.
 The output GFF syntax is shaped by bioperl and choose among the versions
-1,2,2.5 (GTF equivalent) and 3.
+1,2,2.5 (GTF equivalent) and 3. For a correct GTF file it is recommended to use
+agat\_convert\_sp\_gff2gtf.pl
 
-Without specifying an input GTF/GFF version, the Omniscient parser will first detect 
+Without specifying an input GTF/GFF version, the Omniscient parser will first detect
 automtically the most appropriate GFF parser to use from bioperl (GFF1,GFF2,GFF3)
 in order to read you file properly.
 Then the Omniscient parser removes duplicate features, fixes duplicated IDs,
@@ -61,7 +61,8 @@ agat_convert_sp_gxf2gxf.pl --help
 
     When the features do not have Parent/ID relationships, the parser will try to group
     features using a common/shared attribute (i.e. a locus tag.). By default locus\_tag and gene\_id.
-    You can provide another specific common/shared attribute using this option.
+    You can replace the default common/shared attributes by providing your own(s) using this option.
+    Use comma separated list when providing several.
 
 - **--efl** or **--expose**
 
@@ -85,6 +86,10 @@ agat_convert_sp_gxf2gxf.pl --help
 
     To deacticate all check that can be performed by the parser (e.g fixing UTR, exon, coordinates etc...)
 
+- **--debug**
+
+    For debug purpose
+
 - **-o** or **--output**
 
     Output GFF file.  If no output file is specified, the output will be
@@ -101,3 +106,4 @@ agat_convert_sp_gxf2gxf.pl --help
 - **-h** or **--help**
 
     Display this helpful text.
+

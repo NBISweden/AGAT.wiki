@@ -1,3 +1,15 @@
+## \_gff25\_string\_JD
+
+```
+Title   : _gff25_string
+Usage   : $gffstr = $gffio->_gff2_string
+Function: To get a format of GFF that is peculiar to Gbrowse/Bio::DB::GFF
+Example : 9th column: ID "gene-1"; Name "name 1" name2;
+Returns : A GFF2.5-formatted string representation of the SeqFeature
+Args    : A Bio::SeqFeatureI implementing object to be GFF2.5-stringified
+Comments: GFF2.5 is suposed to be similar as GTF (with semicolon at the end).
+```
+
 # NAME
 
 agat\_convert\_sp\_gff2gtf.pl
@@ -34,20 +46,19 @@ agat_convert_sp_gff2gtf -h
     Input GFF file that will be read
 
 - **--gtf\_version**
-
 version of the GTF output. Default 3 (for GTF3)
 
-GTF3 (9 feature types accepted): gene, transcript, exon, CDS, Selenocysteine, start\_codon, stop\_codon, three\_prime\_utr and five\_prime\_utr
+    GTF3 (9 feature types accepted): gene, transcript, exon, CDS, Selenocysteine, start\_codon, stop\_codon, three\_prime\_utr and five\_prime\_utr
 
-GTF2.5 (8 feature types accepted): gene, transcript, exon, CDS, UTR, start\_codon, stop\_codon, Selenocysteine
+    GTF2.5 (8 feature types accepted): gene, transcript, exon, CDS, UTR, start\_codon, stop\_codon, Selenocysteine
 
-GTF2.2 (9 feature types accepted): CDS, start\_codon, stop\_codon, 5UTR, 3UTR, inter, inter\_CNS, intron\_CNS and exon
+    GTF2.2 (9 feature types accepted): CDS, start\_codon, stop\_codon, 5UTR, 3UTR, inter, inter\_CNS, intron\_CNS and exon
 
-GTF2.1 (6 feature types accepted): CDS, start\_codon, stop\_codon, exon, 5UTR, 3UTR
+    GTF2.1 (6 feature types accepted): CDS, start\_codon, stop\_codon, exon, 5UTR, 3UTR
 
-GTF2 (4 feature types accepted): CDS, start\_codon, stop\_codon, exon
+    GTF2 (4 feature types accepted): CDS, start\_codon, stop\_codon, exon
 
-GTF1 (5 feature types accepted): 	CDS, start\_codon, stop\_codon, exon, intron
+    GTF1 (5 feature types accepted): 	CDS, start\_codon, stop\_codon, exon, intron
 
 - **--relax**
 
@@ -65,3 +76,4 @@ GTF1 (5 feature types accepted): 	CDS, start\_codon, stop\_codon, exon, intron
 - **-h** or **--help**
 
     Display this helpful text.
+
