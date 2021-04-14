@@ -1,15 +1,3 @@
-## \_gff25\_string\_JD
-
-```
-Title   : _gff25_string
-Usage   : $gffstr = $gffio->_gff2_string
-Function: To get a format of GFF that is peculiar to Gbrowse/Bio::DB::GFF
-Example : 9th column: ID "gene-1"; Name "name 1" name2;
-Returns : A GFF2.5-formatted string representation of the SeqFeature
-Args    : A Bio::SeqFeatureI implementing object to be GFF2.5-stringified
-Comments: GFF2.5 is suposed to be similar as GTF (with semicolon at the end).
-```
-
 # NAME
 
 agat\_convert\_sp\_gff2gtf.pl
@@ -76,4 +64,3 @@ version of the GTF output. Default 3 (for GTF3)
 - **-h** or **--help**
 
     Display this helpful text.
-

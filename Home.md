@@ -34,7 +34,7 @@ Once again AGAT is the only one recreating fully the missing information:
 AGAT can solve lot of complicated cases and save headaches.  
 Enjoy!!
 
-## List of AGAT tools (v0.6.0)
+## List of AGAT tools (v0.6.1)
 [agat_convert_bed2gff.pl](https://github.com/NBISweden/AGAT/wiki/agat_convert_bed2gff)  
 [agat_convert_embl2gff.pl](https://github.com/NBISweden/AGAT/wiki/agat_convert_embl2gff)  
 [agat_convert_genscan2gff.pl](https://github.com/NBISweden/AGAT/wiki/agat_convert_genscan2gff)  
